@@ -32,8 +32,8 @@ selection-word-chars = ",│`|:\"' ()[]{}<>\t"
 keybind = super+enter=text:\n
 keybind = ctrl+space=text:\x00
 keybind = super+[=text:\x00[
-# Pass Command+R through for Neovim's force-reload mapping.
-keybind = super+r=unbind
+# Send Ctrl-Space then comma to tmux to rename the current window with Command+R.
+keybind = super+r=text:\x00,
 keybind = super+n=text:\x00c
 # tmux dispatches Command+B/S/E/G to fzf in shells and Snacks in Neovim panes.
 keybind = super+e=text:\x00e
@@ -61,6 +61,10 @@ keybind = super+x=text:±
 # Command+Left/Right select the previous/next tmux window.
 keybind = super+arrow_left=text:\x00p
 keybind = super+arrow_right=text:\x00n
+
+# Option+Command+Left/Right send Ctrl+O/Ctrl+I to navigate the jumplist.
+keybind = alt+super+arrow_left=text:\x0f
+keybind = alt+super+arrow_right=text:\x09
 
 # Pass Option+Left/Right through to tmux's M-Left/M-Right bindings.
 keybind = alt+arrow_left=unbind

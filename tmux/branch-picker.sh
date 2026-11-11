@@ -94,12 +94,18 @@ if [[ "${2:-}" == "--popup" ]]; then
         while IFS= read -r branch; do
           printf 'Branch\t%s\n' "$branch"
         done
-      worktree_rows
+      worktree_rows |
+        while IFS=$'\t' read -r kind branch path; do
+          printf '%s\t%s\t%s\t\033[38;2;113;135;155m%s\033[0m\n' "$kind" "$branch" "$path" "${path/#$HOME/~}"
+        done
     } |
       "$FZF_BIN" \
         --height=100% \
         --reverse \
         --delimiter=$'\t' \
+        --ansi \
+        --with-nth=1,2,4 \
+        --tabstop=1 \
         --prompt='Branch/Worktree> ' \
         --expect=alt-enter \
         --info=inline-right \
@@ -110,7 +116,7 @@ if [[ "${2:-}" == "--popup" ]]; then
         --border-label-pos=0 \
         --header='Enter: checkout/open  |  Option+Enter: create/open worktree' \
         --preview='case {1} in Branch) git log --color=always --oneline --decorate -8 {2};; Worktree) git -C {3} log --color=always --oneline --decorate -8 HEAD;; esac' \
-        --preview-window=right,50%,wrap,border-sharp \
+        --preview-window=down,35%,wrap,border-sharp \
         --preview-label='Preview' \
         --preview-label-pos=0 \
         --color='bg:#011423,fg:#CBE0F0,fg+:#EAF6FF,bg+:#15334B,hl:#0FC5ED,hl+:#24EAF7,info:#7FAAC2,prompt:#0FC5ED,pointer:#24EAF7,marker:#A277FF,spinner:#7FAAC2,header:#A277FF,border:#214969,preview-border:#214969,preview-bg:#011423,label:#0FC5ED,gutter:#011423'
@@ -124,7 +130,7 @@ if [[ "${2:-}" == "--popup" ]]; then
   elif [[ "$selected" == $'\n'* ]]; then
     selected="${selected#*$'\n'}"
   fi
-  IFS=$'\t' read -r kind name worktree_path <<< "$selected"
+  IFS=$'\t' read -r kind name worktree_path display_path <<< "$selected"
 
   case "$kind" in
     Branch)
