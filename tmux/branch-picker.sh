@@ -8,35 +8,56 @@ TMUX_BIN=/opt/homebrew/bin/tmux
 FZF_BIN=/opt/homebrew/bin/fzf
 SCRIPT="$HOME/.config/tmux/branch-picker.sh"
 
-worktree_rows() {
-  local line path="" branch=""
+worktree_activity_time() {
+  local path="$1" git_dir head_log
+  git_dir=$(git -C "$path" rev-parse --absolute-git-dir 2>/dev/null) || {
+    printf '0\n'
+    return
+  }
 
-  while IFS= read -r line; do
-    case "$line" in
-      "worktree "*)
-        path="${line#worktree }"
-        branch="(detached)"
-        ;;
-      "branch refs/heads/"*)
-        branch="${line#branch refs/heads/}"
-        ;;
-      bare)
-        path=""
-        branch=""
-        ;;
-      "")
-        if [[ -n "$path" ]]; then
-          printf 'Worktree\t%s\t%s\n' "$branch" "$path"
-        fi
-        path=""
-        branch=""
-        ;;
-    esac
-  done < <(git worktree list --porcelain)
-
-  if [[ -n "$path" ]]; then
-    printf 'Worktree\t%s\t%s\n' "$branch" "$path"
+  head_log="$git_dir/logs/HEAD"
+  if [[ -f "$head_log" ]]; then
+    stat -f '%m' "$head_log" 2>/dev/null || printf '0\n'
+  else
+    stat -f '%m' "$git_dir/HEAD" 2>/dev/null || printf '0\n'
   fi
+}
+
+worktree_rows() {
+  {
+    local line path="" branch="" timestamp
+
+    while IFS= read -r line; do
+      case "$line" in
+        "worktree "*)
+          path="${line#worktree }"
+          branch="(detached)"
+          ;;
+        "branch refs/heads/"*)
+          branch="${line#branch refs/heads/}"
+          ;;
+        bare)
+          path=""
+          branch=""
+          ;;
+        "")
+          if [[ -n "$path" ]]; then
+            timestamp=$(worktree_activity_time "$path")
+            [[ "$timestamp" =~ ^[0-9]+$ ]] || timestamp=0
+            printf '%s\tWorktree\t%s\t%s\n' "$timestamp" "$branch" "$path"
+          fi
+          path=""
+          branch=""
+          ;;
+      esac
+    done < <(git worktree list --porcelain)
+
+    if [[ -n "$path" ]]; then
+      timestamp=$(worktree_activity_time "$path")
+      [[ "$timestamp" =~ ^[0-9]+$ ]] || timestamp=0
+      printf '%s\tWorktree\t%s\t%s\n' "$timestamp" "$branch" "$path"
+    fi
+  } | sort -t $'\t' -k1,1nr -k3,3 | cut -f2-
 }
 
 open_worktree() {
@@ -90,18 +111,19 @@ if [[ "${2:-}" == "--popup" ]]; then
 
   selected=$(
     {
-      git branch --format='%(refname:short)' |
-        while IFS= read -r branch; do
-          printf 'Branch\t%s\n' "$branch"
-        done
       worktree_rows |
         while IFS=$'\t' read -r kind branch path; do
           printf '%s\t%s\t%s\t\033[38;2;113;135;155m%s\033[0m\n' "$kind" "$branch" "$path" "${path/#$HOME/~}"
+        done
+      git branch --sort=-committerdate --format='%(refname:short)' |
+        while IFS= read -r branch; do
+          printf 'Branch\t%s\n' "$branch"
         done
     } |
       "$FZF_BIN" \
         --height=100% \
         --reverse \
+        --no-sort \
         --delimiter=$'\t' \
         --ansi \
         --with-nth=1,2,4 \

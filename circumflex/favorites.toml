@@ -7,3 +7,13 @@
   url = "https://caleb.software/posts/claude-to-pi.html"
   domain = "caleb.software"
   comments_count = 229
+
+[[favorites]]
+  id = 50354097
+  title = "Can GROUP BY still be optimized after all these years?"
+  points = 124
+  author = "ntur1337"
+  time = 1793723423
+  url = "https://pivotlake.io/blog/know-your-limit-faster-top-k-aggregation/"
+  domain = "pivotlake.io"
+  comments_count = 28
