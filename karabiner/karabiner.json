@@ -156,6 +156,7 @@
                         ]
                     },
                     {
+                        "description": "Super Key: caps_lock → hyper (hold)",
                         "manipulators": [
                             {
                                 "description": "Super Key: Change caps_lock to command+control+option+shift.",
@@ -163,12 +164,105 @@
                                     "key_code": "caps_lock",
                                     "modifiers": { "optional": ["any"] }
                                 },
+                                "parameters": { "basic.to_delayed_action_delay_milliseconds": 400 },
                                 "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "hyper_tap",
+                                            "value": 1
+                                        }
+                                    },
                                     {
                                         "key_code": "left_shift",
                                         "modifiers": ["left_command", "left_control", "left_option"]
                                     }
                                 ],
+                                "to_delayed_action": {
+                                    "to_if_canceled": [
+                                        {
+                                            "set_variable": {
+                                                "name": "hyper_tap",
+                                                "value": 0
+                                            }
+                                        }
+                                    ],
+                                    "to_if_invoked": [
+                                        {
+                                            "set_variable": {
+                                                "name": "hyper_tap",
+                                                "value": 0
+                                            }
+                                        }
+                                    ]
+                                },
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Double-tap left Command → Ctrl+S",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "left_command_double_tap",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Double-tap left Command → Ctrl+S",
+                                "from": {
+                                    "key_code": "left_command",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "left_command_double_tap",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "s",
+                                        "modifiers": ["left_control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "description": "Left Command: preserve normal shortcuts and track tap",
+                                "from": {
+                                    "key_code": "left_command",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "parameters": { "basic.to_delayed_action_delay_milliseconds": 400 },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "left_command_double_tap",
+                                            "value": 1
+                                        }
+                                    },
+                                    { "key_code": "left_command" }
+                                ],
+                                "to_delayed_action": {
+                                    "to_if_canceled": [
+                                        {
+                                            "set_variable": {
+                                                "name": "left_command_double_tap",
+                                                "value": 0
+                                            }
+                                        }
+                                    ],
+                                    "to_if_invoked": [
+                                        {
+                                            "set_variable": {
+                                                "name": "left_command_double_tap",
+                                                "value": 0
+                                            }
+                                        }
+                                    ]
+                                },
                                 "type": "basic"
                             }
                         ]
