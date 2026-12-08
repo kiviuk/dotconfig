@@ -2,7 +2,80 @@
     "profiles": [
         {
             "complex_modifications": {
+                "parameters": {
+                    "basic.to_delayed_action_delay_milliseconds": 400
+                },
                 "rules": [
+                    {
+                        "description": "MPV controls",
+                        "manipulators": [
+                            {
+                                "from": { "key_code": "f7" },
+                                "to": [{ "shell_command": "PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin /Users/mobe/.config/tmux/mpv-seek.sh -120" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": { "key_code": "f8" },
+                                "to": [{ "shell_command": "PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin /Users/mobe/.config/tmux/mpv-toggle.sh" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": { "key_code": "f9" },
+                                "to": [{ "shell_command": "PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin /Users/mobe/.config/tmux/mpv-seek.sh 120" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": { "key_code": "f10" },
+                                "to": [{ "shell_command": "PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin /Users/mobe/.config/tmux/mpv-volume.sh -5" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": { "key_code": "f11" },
+                                "to": [{ "shell_command": "PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin /Users/mobe/.config/tmux/mpv-volume.sh 5" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": { "key_code": "f12" },
+                                "to": [{ "shell_command": "PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin /Users/mobe/.config/tmux/mpv-seek.sh 240" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Citrix login (F3)",
+                        "manipulators": [
+                            {
+                                "from": { "key_code": "f3" },
+                                "to": [
+                                    {
+                                        "shell_command": "PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin /Users/mobe/Projects/llm-tools/citrix-login.sh"
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Swap y and z (physical Y types z, physical Z types y)",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "y",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [{ "key_code": "z" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "z",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [{ "key_code": "y" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
                     {
                         "description": "VoiceComEn.app",
                         "manipulators": [
@@ -200,12 +273,74 @@
                         ]
                     },
                     {
-                        "description": "Double-tap left Command → Ctrl+S",
+                        "description": "Double-tap Escape or left Command → Ctrl+S",
                         "manipulators": [
                             {
                                 "conditions": [
                                     {
-                                        "name": "left_command_double_tap",
+                                        "name": "escape_double_tap",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Double-tap Escape → Ctrl+S",
+                                "from": {
+                                    "key_code": "escape",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "escape_double_tap",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "s",
+                                        "modifiers": ["left_control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "description": "Escape: preserve normal keypress and track tap",
+                                "from": {
+                                    "key_code": "escape",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "escape_double_tap",
+                                            "value": 1
+                                        }
+                                    },
+                                    { "key_code": "escape" }
+                                ],
+                                "to_delayed_action": {
+                                    "to_if_canceled": [
+                                        {
+                                            "set_variable": {
+                                                "name": "escape_double_tap",
+                                                "value": 0
+                                            }
+                                        }
+                                    ],
+                                    "to_if_invoked": [
+                                        {
+                                            "set_variable": {
+                                                "name": "escape_double_tap",
+                                                "value": 0
+                                            }
+                                        }
+                                    ]
+                                },
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "command_double_tap",
                                         "type": "variable_if",
                                         "value": 1
                                     }
@@ -218,7 +353,7 @@
                                 "to": [
                                     {
                                         "set_variable": {
-                                            "name": "left_command_double_tap",
+                                            "name": "command_double_tap",
                                             "value": 0
                                         }
                                     },
@@ -230,16 +365,15 @@
                                 "type": "basic"
                             },
                             {
-                                "description": "Left Command: preserve normal shortcuts and track tap",
+                                "description": "Left Command: preserve normal keypress and track tap",
                                 "from": {
                                     "key_code": "left_command",
                                     "modifiers": { "optional": ["any"] }
                                 },
-                                "parameters": { "basic.to_delayed_action_delay_milliseconds": 400 },
                                 "to": [
                                     {
                                         "set_variable": {
-                                            "name": "left_command_double_tap",
+                                            "name": "command_double_tap",
                                             "value": 1
                                         }
                                     },
@@ -249,7 +383,7 @@
                                     "to_if_canceled": [
                                         {
                                             "set_variable": {
-                                                "name": "left_command_double_tap",
+                                                "name": "command_double_tap",
                                                 "value": 0
                                             }
                                         }
@@ -257,7 +391,75 @@
                                     "to_if_invoked": [
                                         {
                                             "set_variable": {
-                                                "name": "left_command_double_tap",
+                                                "name": "command_double_tap",
+                                                "value": 0
+                                            }
+                                        }
+                                    ]
+                                },
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Double-tap right Option → Monosnap capture frozen area (⌘⌥8)",
+                        "manipulators": [
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "right_option_double_tap",
+                                        "type": "variable_if",
+                                        "value": 1
+                                    }
+                                ],
+                                "description": "Double-tap right Option → ⌘⌥8",
+                                "from": {
+                                    "key_code": "right_option",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "right_option_double_tap",
+                                            "value": 0
+                                        }
+                                    },
+                                    {
+                                        "key_code": "8",
+                                        "modifiers": ["left_command", "left_option"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "description": "Right Option: preserve Control and track tap",
+                                "from": {
+                                    "key_code": "right_option",
+                                    "modifiers": { "optional": ["any"] }
+                                },
+                                "parameters": { "basic.to_delayed_action_delay_milliseconds": 400 },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "right_option_double_tap",
+                                            "value": 1
+                                        }
+                                    },
+                                    { "key_code": "left_control" }
+                                ],
+                                "to_delayed_action": {
+                                    "to_if_canceled": [
+                                        {
+                                            "set_variable": {
+                                                "name": "right_option_double_tap",
+                                                "value": 0
+                                            }
+                                        }
+                                    ],
+                                    "to_if_invoked": [
+                                        {
+                                            "set_variable": {
+                                                "name": "right_option_double_tap",
                                                 "value": 0
                                             }
                                         }
@@ -269,16 +471,31 @@
                     }
                 ]
             },
+            "devices": [
+                {
+                    "identifiers": {
+                        "is_keyboard": true,
+                        "product_id": 835,
+                        "vendor_id": 1452
+                    },
+                    "simple_modifications": [
+                        {
+                            "from": { "key_code": "z" },
+                            "to": [{ "key_code": "y" }]
+                        },
+                        {
+                            "from": { "key_code": "y" },
+                            "to": [{ "key_code": "z" }]
+                        }
+                    ]
+                }
+            ],
             "name": "Default profile",
             "selected": true,
             "simple_modifications": [
                 {
                     "from": { "key_code": "right_command" },
                     "to": [{ "consumer_key_code": "play_or_pause" }]
-                },
-                {
-                    "from": { "key_code": "right_option" },
-                    "to": [{ "key_code": "left_control" }]
                 }
             ],
             "virtual_hid_keyboard": { "keyboard_type_v2": "iso" }

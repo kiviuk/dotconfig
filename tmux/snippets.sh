@@ -42,12 +42,5 @@ fi
 [[ -s "$output" ]] || exit 0
 sel=$(<"$output")
 
-# Paste into the originating pane. load-buffer/paste-buffer inserts the
-# literal text (like a bracketed paste) instead of re-parsing it as
-# keystrokes, so quotes/backticks/semicolons in a snippet are safe and
-# nothing gets auto-submitted — you review before hitting Enter yourself.
-printf '%b' "$sel" | "$TMUX_BIN" load-buffer -
-"$TMUX_BIN" paste-buffer -t "$pane"
-
-# Optional: also mirror it to the macOS system clipboard.
+# Copy the selected snippet to the macOS clipboard without sending it to the pane.
 printf '%b' "$sel" | /usr/bin/pbcopy

@@ -1,30 +1,39 @@
+rephrase in ASD-STE 100 English
+respond with a summary matrix in ASD-STE 100 English
+
+pi-bolt --continue --tools +todo -p 'Use the todo tool with action clear now. Do not modify files.'
+
 den: response is too dense.... breath.. full sentences.. respond calmly. dont rush: try again
+
+ans:  Say: “Answer in exactly one sentence, with no preamble, caveats, or extra context.”
+
+PyCharm: The file and test functions use PyCharm’s usual pytest naming pattern
 
 crea: create branch and work-item, if the branch already exists, just create a work-item. if the work-item already exists, just create a branch. if both exist (branch has work-item Number and work-item exists), do nothing. If the branch is mssing the work-item in the name, rename the branch to include the work-item. 
 
 tests: use parse_printed_dataframe, printed dataframes using print_dataframe and chipsa to assert. example: gigalix/imp__tubeusage/tests/importers/test_tubeusage_importer_scan_data.py:191
 
-pull: I have commmited changes and pushed to remote. Now YOU make a pull request (PR) for me.
+pr: I have commmited changes and pushed to remote. Now YOU make a pull request (PR) for me.
 
 what changed: explain in simple terms the changes you made in tabular form: ItemNumber │ filename | What the code did before│ What the code does now │ Reason for the change |pros │ cons. Avoid using "it", "the code", etc: Be very explicit, reference the specific function, method, or variable by name, filename with line Number. 
 
 answer: explain in simple terms: Present the answer in tabular from: ItemNumber | filename │ What the code did before│ What the code does now │ What we need to fix. Avoid using "it", "the code", etc: Be very explicit, reference the specific function, method, or variable by name, filename with line Number.
 
-ki: explain - brevity is king.. use simple plain english. the text made the effort to write in clear sentences.. i expect the same curtesy from your response
-ki: brevity is king, try again i have no idea what you just said!
-
 tab: I expect a tabular answer with Row Number | pros , cons, a Reason column explaining why  pro or con, and another Action column with actionable next steps if necessary. Dont' give me a bedtime story.
-
 yes: I expect a tabular answer with Row rumber | yes / no, a Reason column explaining why  yes or no, and another Action column with actionable next steps if necessary. Dont' give me a bedtime story.
-
 tab: Present the answer in tabular from: ItemNumber │ Finding │ What the code actually does│ actionable proposed changes │ . Avoid using "it", "the code", etc: Be very explicit, reference the specific function, method, or variable by name, filename with line Number. 
 
 yc: check new ycombinator frontpage: give me the reader's digest for today - 25 bullets max, numbered, 1 sentence each, no fluff, no filler, no commentary, no opinion, just the facts. 
 
-pi extension: /Users/mobe/.pi/agent/npm/node_modules
 
+Use CodeCompass review_context │ Show the declarations, callers, and test candidates.
+Use CodeCompass In /Users/mobe/Projects/FieldData-Cloudification, search for ALL callers of XXXX │Show all  result where a subclass calls the inherited method, not just a │ direct call on BaseApplication. Include the file, line, enclosing function, and inheritance_path so I │ can verify the inheritance chain. Don’t edit any files.
+
+pi extension: /Users/mobe/.pi/agent/npm/node_modules
 /Users/mobe/Projects/xmart
 /Users/mobe/Projects/spark_delta
+/Users/mobe/Projects/spark_delta/spark
+/Users/mobe/Projects/spark_delta/delta
 /Users/mobe/Projects/FieldData-Cloudification
 /Users/mobe/Projects/pi
 /Users/mobe/.pi/agent/settings.json
@@ -54,11 +63,13 @@ pi extension: /Users/mobe/.pi/agent/npm/node_modules
 /Users/mobe/.pi/agent/settings.json:126 lists npm:opensec-pi-subagents@0.20.0.
 /Users/mobe/Projects/pi/packages/coding-agent/src/modes/interactive/interactive-mode.ts:489,2348.
 /Users/mobe/bin/nvim-startup.log
-
+/Users/mobe/Projects/open-code-review (ocr)
 
 https://asciidiagrams.github.io/
 
 
+I want S-tier education... explaining the design of an item as a series of problems to be solved as they arise, really driving home the significance of each step/feature & making it easier to understand their role in the item.
+ 
 
 
 -----changes
@@ -69,3 +80,113 @@ https://asciidiagrams.github.io/
 
 - we dont fo inline returns: BAD return df.filter(...)
 
+oci: 15.1.0.100 — ERLH2C4X
+
+oci: 15.1.1.100 — ERLH2C5X <----- prod mirror (cloud)
+oci: 15.1.2.100 — ERLH2CCX <----- test (cloud)
+
+oci: 15.1.3.100 — ERLH2CEX
+oci: 15.1.4.100 — ERLR10TX
+oci: 15.1.5.100 — ERLR10XX
+oci: 15.1.6.100 — ERLR1TDX
+oci: 15.1.7.100 — Test Server XMART
+
+
+I started experimenting with code reviewer personalities/styles.
+
+I mostly pick 2 and see what sticks (I know most of them, but please don't hesitate to make ArjanCodes your favourite personal reviewer 😊) 
+
+e.g. for type-safe domain modelling + unmatched pythonic pattern matching aura:
+
+In planning mode:
+
+Plan this codebase review the way Scott Wlaschin and ArjanCodes would do it if they were pairing on it. Focus on what each of them would care about.
+
+Old schoolers 
+ - Robert "Uncle Bob" Martin — SOLID, small functions, meaningful names, test-driven
+ - Kent Beck — TDD, simple design, "make it work, make it right, make it fast," coupling/cohesion
+ - Martin Fowler — Refactoring patterns, code smells, enterprise patterns, evolutionary architecture
+ - Michael Feathers — Legacy code, characterization tests, seams, dependency breaking
+ - Sandi Metz — Practical OO, rules of thumb (5-line methods, 100-line classes), "wrong abstraction"
+
+ Systems & Architecture
+ - Martin Kleppmann — Distributed systems, data-intensive apps, consistency models, event sourcing
+ - Rich Hickey — Simplicity vs. ease, values over state, "simple made easy"
+ - John Ousterhout — Deep modules, information hiding, "modules should be deep"
+ - Mark Richards / Neal Ford — Architecture decision records, trade-off analysis, evolutionary architecture
+
+ Pragmatic / Modern
+ - Dave Farley — CD, deployment pipelines, testability, "modern software engineering"
+ - Greg Young — CQRS, event sourcing, DDD tactical patterns, simplicity
+ - Vladik Khononov — DDD strategic design, bounded contexts, domain modeling
+ - Cindy Sridharan — Observability, distributed systems in production, operational thinking
+
+ YouTube / Accessible Deep Dives
+ - ArjanCodes — Python-focused, design patterns, architecture, clean code in practice
+ - Primogen — Pragmatic, "boring technology," readability over cleverness
+ - Theo (t3.gg) — Type safety, DX, modern web stack, "simple scales"
+ - Casey Muratori — Performance, data-oriented design, "clean code considered harmful" counterpoint
+
+ Security / Correctness
+ - Hillel Wayne — Formal methods, TLA+, specification, "software engineering is not programming"
+ - Kelly Shortridge — Security chaos engineering, resilience, socio-technical systems
+ - Ross Anderson — end-to-end security engineering: threat models, system design, and the gap between a design and how people actually use it.
+ - Bruce Schneier — practical threat modelling, usable security, and judging security trade-offs in context.
+ - Filippo Valsorda — cryptographic engineering: protocol choices, implementation pitfalls, and APIs that are hard to misuse.
+ - James Kettle — web application security: attack surfaces, exploitability, and how small design choices combine into real flaws.
+ - Tavis Ormandy — low-level vulnerability research and defense in depth.
+ - Ralf Jung — Rust soundness, unsafe-code invariants, and formal verification.
+ - Katie Moussouris — vulnerability disclosure and security incentives; more useful for reviewing security programs than code.
+
+
+ Functional Programming
+
+ - Scott Wlaschin — F# for Fun and Profit; railway-oriented programming, domain modeling with types, "make illegal states unrepresentable"
+ - Philip Wadler — "Propositions as Types," parametricity, theorems for free, category theory for practitioners
+ - John Hughes — "Why Functional Programming Matters," laziness, modularity, QuickCheck / property-based testing
+ - Simon Peyton Jones — GHC, type systems, linear types, "tackling the awkward squad" (IO, concurrency, FFI)
+ - Conor McBride — Dependent types, "epigram," type-driven development, "the view from the left"
+ - Edward Kmett — Lens/optics, MTL, type-class design, "haskell for the working programmer" scale
+ - Gabriel Gonzalez — "Haskell for all," pipes, managed effects, practical category theory
+ - Michael Snoyman — Yesod, conduit, "FP in production," effect systems, resource safety
+ - Runar Bjarnason / Paul Chiusano — Functional Programming in Scala, free monads, algebra-driven design, referential transparency as default
+ - Rúnar Óli Bjarnason — Cats Effect, IO monad, structured concurrency, "functional programming is just programming with values"
+ - Alejandro Serrano Mena — Practical Haskell, dependent types in GHC, type-level programming for domain invariants
+ - Bartosz Milewski — Category theory for programmers, adjunctions, monads as monoids in endofunctors
+ - Erik Meijer — LINQ, Rx, "duality," bringing FP to industry (C#, TypeScript, Dart)
+
+ Modern FP in mainstream languages
+ - Daniel Westheide — The Neophyte's Guide to Scala, FP patterns in Scala/Kotlin
+ - Rob Norris (tpolecat) — Doobie, Skunk, "tagless final," effectful FP without boilerplate
+ - Adam Rosien — Cats Effect, FS2, concurrency, "purely functional streaming"
+ - James Roper — Akka/Pekko, typed actors, reactive streams, FP meets distributed systems
+
+ ### Rust: language and design
+
+ - Graydon Hoare — Rust’s original design goals: memory safety, systems programming, and the trade-offs that make a language practical.
+ - Niko Matsakis — compiler and type-system design, traits, borrowing, and the cost of language features.
+ - Aaron Turon — early Rust design and libraries; ergonomic APIs, concurrency, and pragmatic language evolution.
+ - Without Boats (boats) — async Rust and library design; futures, pinning, and abstractions that stay understandable.
+
+ ### Rust: Systems and libraries
+
+ - Mara Bos — atomics and concurrency; memory ordering, unsafe boundaries, and sound abstractions.
+ - Carl Lerche — Tokio and async runtimes; runtime architecture, scheduling, and I/O.
+ - Miguel Ojeda — Rust for Linux; safe integration with C and kernel code, and systems-level maintainability.
+ - David Tolnay — Serde and procedural macros; API design, macro ergonomics, and compatibility.
+ - Alex Crichton — Rust tooling and ecosystem design, including Cargo, rustup, and wasm-bindgen.
+
+ ### Rust: Correctness and practical code
+
+ - Ralf Jung — RustBelt and verification; unsafe-code invariants and soundness (ensuring safe Rust cannot trigger undefined behavior).
+ - Jon Gjengset — practical systems Rust; ownership, performance, and advanced language features.
+ - Steve Klabnik and Carol Nichols — Rust education and documentation; idiomatic code that newcomers can understand.
+ - Eliza Weisman — async Rust and observability, especially Tokio and tracing.
+
+ Good two-person pairings:
+ - Niko Matsakis + Ralf Jung for type-system and unsafe-code correctness.
+ - Without Boats + Carl Lerche for async APIs and runtime design.
+ - Mara Bos + Miguel Ojeda for concurrency and systems code.
+ - Alex Crichton + David Tolnay for tooling, libraries, and API ergonomics.
+ - Schneier + Kettle brings system-level threat thinking together with hands-on app security.
+ - For Rust: Without Boats, Valsorda + Ralf Jung is a strong pair for type-safe domain modelling: one lens on expressive APIs, the other on whether the safety guarantees hold.

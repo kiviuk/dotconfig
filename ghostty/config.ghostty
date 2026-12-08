@@ -39,6 +39,7 @@ keybind = super+n=text:\x00c
 keybind = super+e=text:\x00e
 keybind = super+g=text:\x00g
 keybind = super+b=text:\x00b
+keybind = super+y=text:\x00Y
 # Command+Shift+G opens the source-line picker in the current tmux pane.
 keybind = super+shift+g=text:\x00G
 # Command+Shift+P toggles Bluetooth off / the Q45 connection via tmux.
