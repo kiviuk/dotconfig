@@ -12,10 +12,10 @@ background-opacity-cells = true
 background-blur = true
 macos-option-as-alt = true
 
-# Centered Quick Terminal remains visible while focus moves to the main window.
+# Hide the Quick Terminal when it loses focus.
 quick-terminal-position = center
 quick-terminal-size = 78%,75%
-quick-terminal-autohide = false
+quick-terminal-autohide = true
 
 # Typography
 font-family = MesloLGS Nerd Font Mono
@@ -47,7 +47,7 @@ keybind = super+shift+p=text:\x00B
 # Command+Shift+S opens the fuzzy Pi session picker in tmux.
 keybind = super+shift+s=text:\x00P
 keybind = super+l=text:\x00l
-# Command+O toggles Ghostty's non-autohiding Quick Terminal.
+# Command+O toggles Ghostty's auto-hiding Quick Terminal.
 keybind = super+o=toggle_quick_terminal
 keybind = super+z=text:\x00Z
 keybind = super+s=text:\x00S

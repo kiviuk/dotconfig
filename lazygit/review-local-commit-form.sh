@@ -29,7 +29,7 @@ status() {
 }
 
 repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || {
-  status "review_local needs a Git repository."
+  status "review_staged needs a Git repository."
   exit 0
 }
 
@@ -39,18 +39,18 @@ message_file=$(mktemp "${TMPDIR:-/tmp}/lazygit-review.XXXXXX")
 error_file=$(mktemp "${TMPDIR:-/tmp}/lazygit-review-error.XXXXXX")
 trap 'unlink "$message_file" "$error_file" 2>/dev/null || true' EXIT
 
-status "Running review_local..."
-(cd "$repo_root" && zsh -c 'source "$HOME/.zalias" >/dev/null 2>&1 || true; review_local') >"$message_file" 2>"$error_file" || true
+status "Running review_staged..."
+(cd "$repo_root" && zsh -c 'source "$HOME/.zalias" >/dev/null 2>&1 || true; review_staged') >"$message_file" 2>"$error_file" || true
 
 if [[ ! -s "$message_file" ]]; then
   detail=$(head -n 1 "$error_file" | tr '\n' ' ' | cut -c1-100)
-  status "review_local returned no message: ${detail:-no error text}"
+  status "review_staged returned no message: ${detail:-no error text}"
   exit 0
 fi
 
 IFS= read -r summary < "$message_file" || true
 if [[ -z "$summary" ]]; then
-  status "review_local returned no commit subject."
+  status "review_staged returned no commit subject."
   exit 0
 fi
 
