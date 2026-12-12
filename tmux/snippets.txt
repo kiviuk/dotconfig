@@ -1,19 +1,14 @@
-rephrase in ASD-STE 100 English
+rephrase in simple ASD-STE 100 English
 respond with a summary matrix in ASD-STE 100 English
-
+tests: use parse_printed_dataframe, printed dataframes using print_dataframe and chipsa to assert. example: gigalix/imp__tubeusage/tests/importers/test_tubeusage_importer_scan_data.py:191
 pi-bolt --continue --tools +todo -p 'Use the todo tool with action clear now. Do not modify files.'
-
-den: response is too dense.... breath.. full sentences.. respond calmly. dont rush: try again
-
-ans:  Say: “Answer in exactly one sentence, with no preamble, caveats, or extra context.”
+wf deploy-run --include '^imp__' --exclude '^imp__anglog$' --parallel --env dev
+wf bundle-destroy --all --include-exact stg__emitter --env dev --dry-run
 
 PyCharm: The file and test functions use PyCharm’s usual pytest naming pattern
 
 crea: create branch and work-item, if the branch already exists, just create a work-item. if the work-item already exists, just create a branch. if both exist (branch has work-item Number and work-item exists), do nothing. If the branch is mssing the work-item in the name, rename the branch to include the work-item. 
 
-tests: use parse_printed_dataframe, printed dataframes using print_dataframe and chipsa to assert. example: gigalix/imp__tubeusage/tests/importers/test_tubeusage_importer_scan_data.py:191
-
-pr: I have commmited changes and pushed to remote. Now YOU make a pull request (PR) for me.
 
 what changed: explain in simple terms the changes you made in tabular form: ItemNumber │ filename | What the code did before│ What the code does now │ Reason for the change |pros │ cons. Avoid using "it", "the code", etc: Be very explicit, reference the specific function, method, or variable by name, filename with line Number. 
 

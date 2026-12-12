@@ -42,6 +42,23 @@
                         ]
                     },
                     {
+                        "description": "Bluetooth toggle (Command+Shift+P)",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "p",
+                                    "modifiers": { "mandatory": ["command", "shift"] }
+                                },
+                                "to": [
+                                    {
+                                        "shell_command": "/opt/homebrew/bin/tmux run-shell -b 'PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin /Users/mobe/.config/tmux/bluetooth-toggle.sh'"
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "Citrix login (F3)",
                         "manipulators": [
                             {

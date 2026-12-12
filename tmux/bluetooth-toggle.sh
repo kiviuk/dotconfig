@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Toggle Bluetooth between off and the configured Q45 connection.
+# Toggle Bluetooth between off and the configured Soundcore Space 2 connection.
 
 set -euo pipefail
 
@@ -11,5 +11,6 @@ if [[ "$POWERED" == "1" ]]; then
 else
   blueutil -p 1
   sleep 1
-  BluetoothConnector E8-EE-CC-BB-3C-99 --notify
+  # BluetoothConnector E8-EE-CC-BB-3C-99 --notify  # previous Q45
+  BluetoothConnector 84-9D-4B-ED-5E-AE --notify # soundcore space 2
 fi
