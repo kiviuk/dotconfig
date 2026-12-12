@@ -31,7 +31,7 @@ gui:
       - "#CBE0F0"
 quitOnTopLevelReturn: true
 customCommands:
-  - key: "X"
+  - key: "x"
     context: "files"
     description: "Run review_local and fill commit form"
     command: "$HOME/.config/lazygit/review-local-commit-form.sh"
