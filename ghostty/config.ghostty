@@ -47,6 +47,8 @@ keybind = super+shift+s=text:\x00P
 keybind = super+l=text:\x00l
 # Command+O toggles Ghostty's auto-hiding Quick Terminal.
 keybind = super+o=toggle_quick_terminal
+# Command+Shift+O moves the active quick-terminal tmux window to the main session.
+keybind = super+shift+o=text:\x00Q
 keybind = super+z=text:\x00Z
 keybind = super+s=text:\x00S
 keybind = super+a=text:\x00A
