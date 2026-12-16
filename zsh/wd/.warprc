@@ -23,6 +23,7 @@ imp__tubeinfo:~/Projects/FieldData-Cloudification/gigalix/imp__tubeinfo
 imp__tubeusage:~/Projects/FieldData-Cloudification/gigalix/imp__tubeusage
 lib:~/Projects/FieldData-Cloudification/lib
 m:~/Music
+mypi:~/.pi
 n:~/.config/nvim
 nvim:~/.config/nvim
 p:~/Projects
