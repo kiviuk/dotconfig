@@ -45,9 +45,10 @@ keybind = super+shift+g=text:\x00G
 # Command+Shift+S opens the fuzzy Pi session picker in tmux.
 keybind = super+shift+s=text:\x00P
 keybind = super+l=text:\x00l
-# Command+O toggles Ghostty's auto-hiding Quick Terminal.
+# Command+O and Shift+Escape toggle Ghostty's auto-hiding Quick Terminal.
 keybind = super+o=toggle_quick_terminal
-# Command+Shift+O moves the active quick-terminal tmux window to the main session.
+keybind = global:shift+escape=toggle_quick_terminal
+# Command+Shift+O moves the active tmux window between regular and quick-terminal sessions.
 keybind = super+shift+o=text:\x00Q
 keybind = super+z=text:\x00Z
 keybind = super+s=text:\x00S
@@ -73,6 +74,9 @@ keybind = alt+arrow_right=unbind
 
 # Keep Command+T for Ghostty tabs; pass Command+Shift+T to terminal apps.
 keybind = super+shift+t=unbind
+
+# Pass Command+D to terminal apps instead of Ghostty's new_split:right.
+keybind = super+d=unbind
 
 keybind = ctrl+==increase_font_size:0.03
 keybind = ctrl+minus=decrease_font_size:0.03
